@@ -198,6 +198,22 @@
       opacity: 0.4;
     }
 
+    .research-sublabel {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      margin-bottom: -0.8rem;
+    }
+
+    .research-card.past .stripe {
+      background: var(--muted);
+      opacity: 0.35;
+    }
+
+
     .research-card h3 {
       font-size: 1.05rem;
       font-weight: 500;
@@ -468,13 +484,20 @@
   <!-- HERO -->
   <section id="home">
     <div class="hero-text">
-      <p class="title-line">Phd Student &mdash; Columbia University</p>
-      <h1 class="fade-in">Joshua<br>Ange</h1>
-      <p class="fade-in" style="animation-delay:0.1s">
-        I am a Physics PhD student at Columbia University. My research is in cosmology, where I work on extracting robust information from some of the largest-scale observations of the universe. In particular, my past work has focused on cosmic microwave background (CMB) anisotropies, with an emphasis on CMB lensing+delensing and the thermal Sunyaev Zel'dovich (tSZ) effect.
+      <h1>Joshua Ange</h1>
+      <div class="title-line">PhD Student — Columbia University</div>
+      <p>
+        I am a Physics PhD student at Columbia University working with Colin Hill on
+        observational and theoretical cosmology. My research relates to extracting
+        fundamental physics from small-scale cosmic microwave background (CMB) maps,
+        including gravitational lensing, thermal Sunyaev-Zel'dovich (tSZ) cluster
+        cosmology, and foreground modeling.
       </p>
-      <p class="fade-in" style="animation-delay:0.2s">
-        I'm from Dallas, Texas, and graduated in 2025 with degrees in Physics and Mathematics from Southern Methodist University. I then spent a year at the University of Cambridge, where I completed an MPhil in Physics as a Churchill Scholar, before moving to New York. Outside of physics, I like ballroom dancing, hiking, reading, writing, and prehistory.
+      <p>
+        Previously, I completed an MPhil in Physics as a Churchill Scholar at the
+        University of Cambridge and earned B.S. degrees in Physics and Mathematics
+        from Southern Methodist University. Outside of physics, I enjoy ballroom
+        dancing, hiking, reading, writing, and prehistory.
       </p>
     </div>
     <img src="face_Cambridge.png" alt="Joshua Ange" class="hero-photo fade-in" style="animation-delay:0.15s" onerror="this.style.display='none'" />
@@ -485,51 +508,57 @@
     <p class="section-label">Research</p>
     <div class="research-grid">
 
-      <div class="research-card fade-in">
-        <div class="stripe"></div>
-        <div>
-          <h3>Cosmology</h3>
-          <p>I work on extracting cosmological information from CMB maps. This includes analytical modeling of lensing, forecasts for upcoming CMB surveys, and foreground simulations and removal pipelines. 
-          Right now, I'm working on using tSZ cluster abundances to disentangle ultra-light axion dark matter from baryonic feedback, and computing higher-order lensing information of the CMB.
-          </p>
-          <div class="tags">
-            <span class="tag">CMB</span>
-            <span class="tag">Foregrounds</span>
-            <span class="tag">Lensing</span>
-            <span class="tag">tSZ</span>
-            <span class="tag">LSS</span>
-            <span class="tag">Baryonic Feedback</span>
-          </div>
+    <div class="research-card">
+      <div class="stripe"></div>
+      <div>
+        <h3>Cosmology</h3>
+        <p>
+          <p>I work on extracting cosmological information from the CMB, spanning analytical modeling, foreground simulation and removal pipelines, and forecasts for upcoming/current surveys. My work in cosmology so far focuses on higher-order lensing statistics and astrophysical foregrounds, using tSZ cluster abundances as a probe for degenerate physics, and testing early-universe physics.
+        </p>
+        <div class="tags">
+          <span class="tag">CMB</span>
+          <span class="tag">Lensing</span>
+          <span class="tag">tSZ</span>
+          <span class="tag">Foregrounds</span>
+          <span class="tag">Baryonic Feedback</span>
+          <span class="tag">Silk Damping</span>
         </div>
       </div>
+    </div>
 
-      <div class="research-card fade-in" style="animation-delay:0.1s">
-        <div class="stripe"></div>
-        <div>
-          <h3>Astrophysics &amp; Related Work</h3>
-          <p>My earlier work in high-energy astrophysics involved machine-learning methods to classify high-redshift Gamma-Ray Bursts from their prompt and pleateau emission phases, and detector characterization for the SuperCDMS SNOLAB dark matter experiment. I've also done work analyzing astrophysics literature with machine-learning and stylometric methods.</p>
-          <div class="tags">
-            <span class="tag">Gamma-Ray Bursts</span>
-            <span class="tag">Dark Matter</span>
-            <span class="tag">SNOLAB</span>
-            <span class="tag">Stylometry</span>
-            <span class="tag">Machine Learning</span>
-          </div>
-        </div>
-      </div>
+    <div class="research-sublabel">Previous Research</div>
 
-      <div class="research-card fade-in" style="animation-delay:0.2s">
-        <div class="stripe"></div>
-        <div>
-          <h3>Quantum Information</h3>
-          <p>Earlier work included photonic quantum computing. This involved the modeling of high-dimensional quantum photonic systems, Boson Sampling-based true random number generation, and studying how machine learning models can develop quantum architectures.</p>
-          <div class="tags">
-            <span class="tag">Quantum Photonics</span>
-            <span class="tag">Boson Sampling</span>
-            <span class="tag">Machine Learning</span>
-          </div>
+    <div class="research-card past">
+      <div class="stripe"></div>
+      <div>
+        <h3>Astrophysics &amp; Related Work</h3>
+        <p>
+          My earlier work in high-energy astrophysics involved machine-learning methods to classify high-redshift Gamma-Ray Bursts from their prompt and pleateau emission phases, and detector characterization for the SuperCDMS SNOLAB dark matter experiment. I've also done work analyzing astrophysics literature with machine-learning and stylometric methods.
+        </p>
+        <div class="tags">
+          <span class="tag">Gamma-Ray Bursts</span>
+          <span class="tag">Dark Matter</span>
+          <span class="tag">SNOLAB</span>
+          <span class="tag">Stylometry</span>
+          <span class="tag">Machine Learning</span>
         </div>
       </div>
+    </div>
+
+    <div class="research-card past">
+      <div class="stripe"></div>
+      <div>
+        <h3>Quantum Information</h3>
+        <p>
+          My earlier work also included photonic quantum computing. This involved the modeling of high-dimensional quantum photonic systems, Boson Sampling-based true random number generation, and studying how machine learning models can develop quantum architectures.
+        </p>
+        <div class="tags">
+          <span class="tag">Quantum Photonics</span>
+          <span class="tag">Boson Sampling</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+      </div>
+    </div>
 
     </div>
   </section>
