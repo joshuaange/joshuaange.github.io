@@ -7,20 +7,46 @@
   <meta name="description" content="Joshua Ange" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://googleapis.com" rel="stylesheet" />
 
   <style>
-    :root {
-      --ink: #0f0f0e;
-      --paper: #f5f3ee;
-      --warm: #e8e4db;
-      --accent: #2a4a7f;
-      --accent-light: #4a7abf;
-      --muted: #6b6660;
-      --rule: #d4cfc8;
-      --serif: 'EB Garamond', Georgia, serif;
-      --mono: 'DM Mono', monospace;
-    }
+/* ── DARK MODE: NEUTRAL CARBON + EMERALD ── */
+:root {
+  --ink: #ededed;
+  --paper: #111111;
+  --warm: #1c1c1c;
+  --accent: #10b981;
+  --accent-light: #34d399;
+  --muted: #999999;
+  --rule: #2a2a2a;
+  --hero-body: #cccccc;
+  --btn-filled-text: #111111;
+  --stripe-opacity: 0.9;
+  --photo-filter: contrast(1.03) brightness(0.95);
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+/* ── LIGHT MODE: NEUTRAL WHITE + EMERALD ── */
+[data-theme="light"] {
+  --ink: #141414;
+  --paper: #fafafa;
+  --warm: #f0f0f0;
+  --accent: #047857;
+  --accent-light: #065f46;
+  --muted: #616161;
+  --rule: #dedede;
+  --hero-body: #363636;
+  --btn-filled-text: #fafafa;
+  --stripe-opacity: 0.95;
+  --photo-filter: grayscale(10%);
+}
+
+
+
+
+
+
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -33,6 +59,18 @@
       font-size: 18px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SMOOTH THEME TRANSITION ── */
+    body,
+    nav,
+    section,
+    .tag,
+    .btn,
+    .research-card .stripe,
+    .pub-status,
+    .hero-photo {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
     }
 
     /* ── NAVIGATION ── */
@@ -117,7 +155,7 @@
     }
 
     .hero-text p {
-      color: #3a3835;
+      color: var(--hero-body);
       font-size: 1.05rem;
       max-width: 520px;
       margin-bottom: 1rem;
@@ -146,18 +184,36 @@
       transition: background 0.2s, color 0.2s;
     }
 
-    .btn:hover {
-      background: var(--accent);
-      color: var(--paper);
+    .btn-filled:hover {
+      background: var(--accent-light);
+      color: var(--btn-filled-text);
     }
 
     .btn-filled {
       background: var(--accent);
-      color: var(--paper);
+      color: var(--btn-filled-text);
     }
 
     .btn-filled:hover {
-      background: #1d3560;
+      background: #0f1116;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent);
     }
 
     .hero-photo {
@@ -166,7 +222,7 @@
       object-fit: cover;
       object-position: center;
       filter: grayscale(10%);
-      border: 1px solid var(--rule);
+      border: 10px solid var(--rule);
     }
 
     /* ── SECTION HEADER ── */
@@ -195,7 +251,7 @@
 
     .research-card .stripe {
       background: var(--accent);
-      opacity: 0.4;
+      opacity: 0.75;
     }
 
     .research-sublabel {
@@ -210,7 +266,7 @@
 
     .research-card.past .stripe {
       background: var(--muted);
-      opacity: 0.35;
+      opacity: 0.3;
     }
 
 
@@ -478,6 +534,11 @@
       <li><a href="#publications">Publications</a></li>
       <li><a href="#cv">CV</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+          ☀
+        </button>
+      </li>
     </ul>
   </nav>
 
@@ -804,8 +865,33 @@
   <!-- FOOTER -->
   <footer>
     <p>Joshua Ange &mdash; Columbia University</p>
-    <p>Updated July 2026</p>
+    <p>Updated December 2026</p>
   </footer>
+
+<script>
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
+    root.setAttribute('data-theme', 'light');
+    toggleBtn.textContent = '☾';
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const isLight = root.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'dark');
+      toggleBtn.textContent = '☀';
+    } else {
+      root.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+      toggleBtn.textContent = '☾';
+    }
+  });
+</script>
+
 
 </body>
 </html>
