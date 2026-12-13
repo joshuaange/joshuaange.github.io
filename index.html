@@ -9,56 +9,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
 
+
   <style>
-/* ── DARK MODE: NEUTRAL CARBON + EMERALD ── */
-:root {
-  --ink: #ededed;
-  --paper: #111111;
-  --warm: #1c1c1c;
-  --accent: #10b981;
-  --accent-light: #34d399;
-  --muted: #999999;
-  --rule: #2a2a2a;
-  --hero-body: #cccccc;
-  --btn-filled-text: #111111;
-  --stripe-opacity: 0.9;
-  --photo-filter: contrast(1.03) brightness(0.95);
-  --serif: 'Newsreader', Georgia, serif;
-  --mono: 'IBM Plex Mono', monospace;
-}
+  /* ── DARK MODE: NEUTRAL CARBON + EMERALD ── */
+  :root {
+    --ink: #ededed;
+    --paper: #111111;
+    --warm: #1c1c1c;
+    --accent: #10b981;
+    --accent-light: #34d399;
+    --muted: #999999;
+    --rule: #2a2a2a;
+    --hero-body: #cccccc;
+    --btn-filled-text: #111111;
+    --stripe-opacity: 0.9;
+    --photo-filter: contrast(1.03) brightness(0.95);
+    --serif: 'Newsreader', Georgia, serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --bg-overlay: rgba(17, 17, 17, 0.55);
+  }
 
-/* ── LIGHT MODE: NEUTRAL WHITE + EMERALD ── */
-[data-theme="light"] {
-  --ink: #141414;
-  --paper: #fafafa;
-  --warm: #f0f0f0;
-  --accent: #047857;
-  --accent-light: #065f46;
-  --muted: #616161;
-  --rule: #dedede;
-  --hero-body: #363636;
-  --btn-filled-text: #fafafa;
-  --stripe-opacity: 0.95;
-  --photo-filter: grayscale(10%);
-}
-
-
-
-
-
-
+  /* ── LIGHT MODE: NEUTRAL WHITE + EMERALD ── */
+  [data-theme="light"] {
+    --ink: #141414;
+    --paper: #fafafa;
+    --warm: #f0f0f0;
+    --accent: #047857;
+    --accent-light: #065f46;
+    --muted: #616161;
+    --rule: #dedede;
+    --hero-body: #363636;
+    --btn-filled-text: #fafafa;
+    --stripe-opacity: 0.95;
+    --photo-filter: grayscale(10%);
+    --bg-overlay: rgba(250, 250, 250, 0.55);
+  }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html { 
+      scroll-behavior: smooth; 
+      background-color: var(--paper);
+    }
 
     body {
-      background: var(--paper);
+      background-color: transparent; 
       color: var(--ink);
       font-family: var(--serif);
       font-size: 18px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .parallax-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 150%; /* Taller than viewport so it doesn't run out as it scrolls */
+      z-index: -1;
+      background-image: 
+        linear-gradient(to bottom, transparent 60%, var(--paper) 100%),
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+        url('northern_lights_background.jpg');
+      background-size: cover;
+      background-position: center top;
+      will-change: transform;
+      pointer-events: none;
     }
 
     /* ── SMOOTH THEME TRANSITION ── */
@@ -72,6 +89,87 @@
     .hero-photo {
       transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
     }
+
+    .hobby-trigger {
+  position: relative;
+  color: var(--ink);
+  border-bottom: 1px dashed var(--accent);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.hobby-trigger:hover,
+.hobby-trigger:focus {
+  color: var(--accent);
+  outline: none;
+}
+
+.hobby-card {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: 320px; /* Increased from 220px */
+  background: var(--paper);
+  border: 6px solid var(--rule);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 60;
+  display: block;
+}
+
+.hobby-card img {
+  display: block;
+  width: 100%;
+  height: 210px; /* Increased from 145px to preserve the ~3:2 aspect ratio */
+  object-fit: cover;
+}
+
+
+.hobby-caption {
+  display: block;
+  padding: 0.45rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--warm);
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  line-height: 1.3;
+}
+
+.hobby-trigger:hover .hobby-card,
+.hobby-trigger:focus .hobby-card {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hobby-link {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent);
+  transition: color 0.2s ease, border-bottom-style 0.2s ease;
+}
+
+.hobby-link:hover,
+.hobby-link:focus {
+  color: var(--accent);
+  border-bottom-style: solid;
+  outline: none;
+}
+
+.hobby-link::after {
+  content: "";
+  font-family: var(--mono);
+  font-size: 0.72em;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
 
     /* ── NAVIGATION ── */
     nav {
@@ -525,6 +623,7 @@
   </style>
 </head>
 <body>
+  <div class="parallax-bg" id="parallaxBg"></div>
 
   <!-- NAV -->
   <nav>
@@ -557,8 +656,15 @@
       <p>
         Previously, I completed an MPhil in Physics as a Churchill Scholar at the
         University of Cambridge and earned B.S. degrees in Physics and Mathematics
-        from Southern Methodist University. Outside of physics, I enjoy ballroom
-        dancing, hiking, reading, writing, and prehistory.
+        from Southern Methodist University. Outside of physics, I enjoy 
+        <span class="hobby-trigger" tabindex="0">
+          ballroom dancing<span class="hobby-card"><img src="ballroom_dancing_hover.jpg"/></span></span>,
+        <span class="hobby-trigger" tabindex="0">
+          hiking<span class="hobby-card"><img src="hiking_hover.JPG"/></span></span>,
+        <a href="https://www.goodreads.com/user/show/144699352-joshua-ange" class="hobby-link" target="_blank" rel="noopener noreferrer">reading</a>
+        and
+        <span class="hobby-trigger" tabindex="0">
+          prehistory<span class="hobby-card"><img src="lascaux_background_2.jpg"/></span></span>,
       </p>
     </div>
     <img src="face_Cambridge.png" alt="Joshua Ange" class="hero-photo fade-in" style="animation-delay:0.15s" onerror="this.style.display='none'" />
@@ -891,6 +997,17 @@
     }
   });
 </script>
+
+  <script>
+    const parallaxBg = document.getElementById('parallaxBg');
+    const speed = 0.2; // 0 = completely fixed, 1 = normal scroll speed
+
+    window.addEventListener('scroll', () => {
+      const yPos = -(window.scrollY * speed);
+      parallaxBg.style.transform = `translate3d(0, ${yPos}px, 0)`;
+    }, { passive: true });
+  </script>
+</body>
 
 
 </body>
