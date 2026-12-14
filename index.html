@@ -91,84 +91,84 @@
     }
 
     .hobby-trigger {
-  position: relative;
-  color: var(--ink);
-  border-bottom: 1px dashed var(--accent);
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
+      position: relative;
+      color: var(--ink);
+      border-bottom: 1px dashed var(--accent);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
 
-.hobby-trigger:hover,
-.hobby-trigger:focus {
-  color: var(--accent);
-  outline: none;
-}
+    .hobby-trigger:hover,
+    .hobby-trigger:focus {
+      color: var(--accent);
+      outline: none;
+    }
 
-.hobby-card {
-  position: absolute;
-  bottom: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  width: 320px; /* Increased from 220px */
-  background: var(--paper);
-  border: 6px solid var(--rule);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 60;
-  display: block;
-}
+    .hobby-card {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      width: 320px; /* Increased from 220px */
+      background: var(--paper);
+      border: 6px solid var(--rule);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      display: block;
+    }
 
-.hobby-card img {
-  display: block;
-  width: 100%;
-  height: 210px; /* Increased from 145px to preserve the ~3:2 aspect ratio */
-  object-fit: cover;
-}
+    .hobby-card img {
+      display: block;
+      width: 100%;
+      height: 210px; /* Increased from 145px to preserve the ~3:2 aspect ratio */
+      object-fit: cover;
+    }
 
 
-.hobby-caption {
-  display: block;
-  padding: 0.45rem 0.5rem;
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--warm);
-  border-top: 1px solid var(--rule);
-  text-align: left;
-  line-height: 1.3;
-}
+    .hobby-caption {
+      display: block;
+      padding: 0.45rem 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--warm);
+      border-top: 1px solid var(--rule);
+      text-align: left;
+      line-height: 1.3;
+    }
 
-.hobby-trigger:hover .hobby-card,
-.hobby-trigger:focus .hobby-card {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
+    .hobby-trigger:hover .hobby-card,
+    .hobby-trigger:focus .hobby-card {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-.hobby-link {
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px dashed var(--accent);
-  transition: color 0.2s ease, border-bottom-style 0.2s ease;
-}
+    .hobby-link {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+      transition: color 0.2s ease, border-bottom-style 0.2s ease;
+    }
 
-.hobby-link:hover,
-.hobby-link:focus {
-  color: var(--accent);
-  border-bottom-style: solid;
-  outline: none;
-}
+    .hobby-link:hover,
+    .hobby-link:focus {
+      color: var(--accent);
+      border-bottom-style: solid;
+      outline: none;
+    }
 
-.hobby-link::after {
-  content: "";
-  font-family: var(--mono);
-  font-size: 0.72em;
-  color: var(--accent);
-  opacity: 0.8;
-}
+    .hobby-link::after {
+      content: "";
+      font-family: var(--mono);
+      font-size: 0.72em;
+      color: var(--accent);
+      opacity: 0.8;
+    }
 
 
     /* ── NAVIGATION ── */
@@ -649,7 +649,7 @@
       <p>
         I am a Physics PhD student at Columbia University working with Colin Hill on
         observational and theoretical cosmology. My research relates to extracting
-        fundamental physics from small-scale cosmic microwave background (CMB) maps,
+        fundamental physics from the cosmic microwave background (CMB),
         including gravitational lensing, thermal Sunyaev-Zel'dovich (tSZ) cluster
         cosmology, and foreground modeling.
       </p>
@@ -664,7 +664,7 @@
         <a href="https://www.goodreads.com/user/show/144699352-joshua-ange" class="hobby-link" target="_blank" rel="noopener noreferrer">reading</a>
         and
         <span class="hobby-trigger" tabindex="0">
-          prehistory<span class="hobby-card"><img src="lascaux_background_2.jpg"/></span></span>,
+          prehistory<span class="hobby-card"><img src="lascaux_background_2.jpg"/></span></span>.
       </p>
     </div>
     <img src="face_Cambridge.png" alt="Joshua Ange" class="hero-photo fade-in" style="animation-delay:0.15s" onerror="this.style.display='none'" />
@@ -700,7 +700,7 @@
       <div>
         <h3>Astrophysics &amp; Related Work</h3>
         <p>
-          My earlier work in high-energy astrophysics involved machine-learning methods to classify high-redshift Gamma-Ray Bursts from their prompt and pleateau emission phases, and detector characterization for the SuperCDMS SNOLAB dark matter experiment. I've also done work analyzing astrophysics literature with machine-learning and stylometric methods.
+          My earlier work in high-energy astrophysics involved machine-learning methods to classify high-redshift Gamma-Ray Bursts from their prompt and plateau emission phases, and detector characterization for the SuperCDMS SNOLAB dark matter experiment. I've also done work analyzing astrophysics literature with machine-learning and stylometric methods.
         </p>
         <div class="tags">
           <span class="tag">Gamma-Ray Bursts</span>
@@ -875,6 +875,14 @@
         </div>
       </li>
 
+      <li class="timeline-item">
+        <span class="timeline-date">2017 – 2021</span>
+        <div class="timeline-body">
+          <h3>Associates of Science (General Studies)</h3>
+          <div class="place">North Central Texas College</div>
+        </div>
+      </li>
+
     </ul>
 
     <p class="section-label" style="margin-top:3rem">Notable Honors &amp; Awards</p>
@@ -929,6 +937,87 @@
       </li>
 
     </ul>
+
+  <p class="section-label" style="margin-top:3rem">Selected Presentations</p>
+  <ul class="awards-list">
+
+    <li class="award-item">
+      <span class="award-year">2025</span>
+      <div>
+        <div class="award-name">Recovering CMB Structure Through Delensing on the Path to Precision Cosmology</div>
+        <div class="award-desc"><em>SMU 2025 Physics Speaker Series</em></div>
+      </div>
+    </li>
+
+    <li class="award-item">
+      <span class="award-year">2025</span>
+      <div>
+        <div class="award-name">Optimization and Realization of Boson Sampling for True Random Number Generation using the Xanadu X8</div>
+        <div class="award-desc"><em>SPIE 2025 Defense + Commercial Sensing Conference</em></div>
+      </div>
+    </li>
+
+    <li class="award-item">
+      <span class="award-year">2024</span>
+      <div>
+        <div class="award-name">Computing the All-Orders Lensing Trispectrum of the CMB</div>
+        <div class="award-desc"><em>Texas Section American Physical Society Fall 2024 Conference</em></div>
+      </div>
+    </li>
+
+    <li class="award-item">
+      <span class="award-year">2024</span>
+      <div>
+        <div class="award-name">CMB-HD Foregrounds: Source Detection and Removal</div>
+        <div class="award-desc"><em>SBU 2024 Summer Symposium</em></div>
+      </div>
+    </li>
+
+    <li class="award-item">
+      <span class="award-year">2024</span>
+      <div>
+        <div class="award-name">Exploring Stylometric and Formal Patterns in the Scholarly Impact of Scientific Literature</div>
+        <div class="award-desc">
+          <em>SMU 2024 Research and Innovation Week Undergraduate Poster Session</em>;
+          <em>SMU 2024 Research and Innovation Week Graduate Poster Session</em>
+        </div>
+      </div>
+    </li>
+
+    <li class="award-item">
+      <span class="award-year">2023</span>
+      <div>
+        <div class="award-name">Cosmic Microwave Background Delensing and The Hubble Tension</div>
+        <div class="award-desc">
+          <em>SMU 2023 Research and Innovation Week Undergraduate Poster Session</em>;
+          <em>Texas Section American Physical Society Spring 2023 Conference</em>;
+          <em>Texas Section American Physical Society Fall 2023 Conference</em>;
+          <em>SMU 2023 Jane &amp; Jack Hamilton Undergraduate Research Scholars Reception</em>
+        </div>
+      </div>
+    </li>
+
+    <li class="award-item">
+      <span class="award-year">2022</span>
+      <div>
+        <div class="award-name">Characterization of XIA UltraLo-1800 Response to Measuring Charged Samples for Dark Matter Backgrounds</div>
+        <div class="award-desc">
+          <em>SMU 2022 Summer Research Intensive 3-Minute Thesis</em>;
+          <em>SMU Fall 2022 Research Symposium</em>;
+          <em>Texas Section American Physical Society Fall 2022 Conference</em>
+        </div>
+      </div>
+    </li>
+
+    <li class="award-item">
+      <span class="award-year">2021</span>
+      <div>
+        <div class="award-name">Lunar Supply Pod Impact Simulation</div>
+        <div class="award-desc"><em>2021 STEM Showcase</em></div>
+      </div>
+    </li>
+
+  </ul>
   </section>
 
   <!-- CONTACT -->
